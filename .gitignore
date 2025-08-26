@@ -1,0 +1,7 @@
+*.swp
+*.pyc
+ncbi_genome_download.egg-info/*
+.coverage
+htmlcov/*
+.cache/*
+dist/*
