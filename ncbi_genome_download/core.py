@@ -263,7 +263,6 @@ def download_file(entry, directory, checksums, filetype='genbank', symlink_path=
     pattern = FORMAT_NAME_MAP[filetype]
     filename, expected_checksum = get_name_and_checksum(checksums, pattern)
     base_url = convert_ftp_url(entry['ftp_path'])
-    full_url = '{}/{}'.format(base_url, filename)
     local_file = os.path.join(directory, filename)
     full_symlink = None
     if symlink_path is not None:
