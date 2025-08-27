@@ -235,9 +235,6 @@ def has_file_changed(directory, checksums, filetype='genbank'):
 def get_name_and_checksum(checksums, end):
     '''Extract a full filename and checksum from the checksums list for a file ending in given end'''
     for entry in checksums:
-        if not entry['file'].endswith(end):
-            # wrong file
-            continue
         # workaround for ..cds_from_genomic.fna.gz and ..rna_from_genomic.fna.gz also
         # ending in _genomic.fna.gz, causing bogus matches for the plain fasta
         if '_from_' not in end and '_from_' in entry['file']:
