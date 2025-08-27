@@ -150,7 +150,6 @@ def download_entry(entry, section, domain, output, file_format, human_readable):
 
 def create_dir(entry, section, domain, output):
     '''Create the output directory for the entry if needed'''
-    full_output_dir = os.path.join(output, section, domain, entry['assembly_accession'])
     try:
         os.makedirs(full_output_dir)
     except OSError as err:
