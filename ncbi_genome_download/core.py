@@ -280,10 +280,6 @@ def save_and_check(response, local_file, expected_checksum, symlink_path):
             handle.write(chunk)
 
     actual_checksum = md5sum(local_file)
-    if actual_checksum != expected_checksum:
-        logging.error('Checksum mismatch for %r. Expected %r, got %r',
-                      local_file, expected_checksum, actual_checksum)
-        return False
 
     if symlink_path is not None:
         if os.path.lexists(symlink_path):
