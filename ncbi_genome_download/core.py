@@ -47,22 +47,9 @@ DownloadJob = namedtuple('DownloadJob', ['full_url', 'local_file', 'expected_che
 
 
 def download(args):
-    '''Download data from NCBI'''
-    try:
-        if args.domain == 'all':
-            for domain in SUPPORTED_DOMAINS:
-                _download(args.section, domain, args.uri, args.output, args.file_format,
-                          args.assembly_level, args.genus, args.species_taxid,
-                          args.taxid, args.human_readable, args.parallel)
-        else:
-            _download(args.section, args.domain, args.uri, args.output, args.file_format,
-                      args.assembly_level, args.genus, args.species_taxid,
-                      args.taxid, args.human_readable, args.parallel)
-    except requests.exceptions.ConnectionError as err:
-        logging.error('Download from NCBI failed: %r', err)
-        # Exit code 75 meas TEMPFAIL in C/C++, so let's stick with that for now.
-        return 75
-    return 0
+    """Download data from NCBI"""
+    """TODO: Implement this function"""
+    pass
 
 
 # pylint: disable=too-many-arguments
@@ -114,13 +101,12 @@ def parse_summary(summary_file):
     '''Parse the summary file from TSV format to a csv DictReader'''
     return SummaryReader(summary_file)
 
-
-def download_entry(entry, section, domain, output, file_format, human_readable):
-    '''Download an entry from the summary file'''
-    logging.info('Downloading record %r', entry['assembly_accession'])
-    full_output_dir = create_dir(entry, section, domain, output)
-
-    symlink_path = None
+def get_summary(section, domain, uri):
+    """Get the assembly_summary.txt file from NCBI and return a StringIO object for it"""
+    summary_url = '{}/{}/{}/assembly_summary.txt'.format(uri, section, domain)
+    response = requests.get(summary_url)
+    response.raise_for_status()
+    return StringIO(response.text)
     if human_readable:
         symlink_path = create_readable_dir(entry, section, domain, output)
 
