@@ -266,8 +266,6 @@ def download_file(entry, directory, checksums, filetype='genbank', symlink_path=
     full_url = '{}/{}'.format(base_url, filename)
     local_file = os.path.join(directory, filename)
     full_symlink = None
-    if symlink_path is not None:
-        full_symlink = os.path.join(symlink_path, filename)
 
     return DownloadJob(full_url, local_file, expected_checksum, full_symlink)
 
