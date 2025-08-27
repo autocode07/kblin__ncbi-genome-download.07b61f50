@@ -7,8 +7,6 @@ class SummaryReader(object):
     def __init__(self, infile):
         self._file = infile
         line = ''
-        while 'assembly_accession' not in line:
-            line = self._file.readline().rstrip('\n')
 
         if line.startswith('# '):
             line = line[2:]
