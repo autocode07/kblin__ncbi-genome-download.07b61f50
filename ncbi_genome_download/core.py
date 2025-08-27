@@ -243,7 +243,6 @@ def get_name_and_checksum(checksums, end):
         if '_from_' not in end and '_from_' in entry['file']:
             # still the wrong file
             continue
-        filename = entry['file']
         expected_checksum = entry['checksum']
         return filename, expected_checksum
     raise ValueError('No entry for file ending in {!r}'.format(end))
