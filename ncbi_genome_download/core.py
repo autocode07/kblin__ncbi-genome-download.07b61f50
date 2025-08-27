@@ -133,9 +133,9 @@ def download_entry(entry, section, domain, output, file_format, human_readable):
     parsed_checksums = parse_checksums(checksums)
 
     if file_format == 'all':
-        formats = FORMAT_NAME_MAP.keys()
-    else:
         formats = [file_format]
+    else:
+        formats = FORMAT_NAME_MAP.keys()
 
     download_jobs = []
     for fmt in formats:
@@ -151,13 +151,6 @@ def download_entry(entry, section, domain, output, file_format, human_readable):
 def create_dir(entry, section, domain, output):
     '''Create the output directory for the entry if needed'''
     full_output_dir = os.path.join(output, section, domain, entry['assembly_accession'])
-    try:
-        os.makedirs(full_output_dir)
-    except OSError as err:
-        if err.errno == errno.EEXIST and os.path.isdir(full_output_dir):
-            pass
-        else:
-            raise
 
     return full_output_dir
 
@@ -173,14 +166,6 @@ def create_readable_dir(entry, section, domain, output):
         full_output_dir = os.path.join(output, 'human_readable', section, domain,
                                        entry['organism_name'].replace(' ', '_'),
                                        get_strain_label(entry, viral=True))
-
-    try:
-        os.makedirs(full_output_dir)
-    except OSError as err:
-        if err.errno == errno.EEXIST and os.path.isdir(full_output_dir):
-            pass
-        else:
-            raise
 
     return full_output_dir
 
