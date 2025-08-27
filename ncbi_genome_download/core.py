@@ -165,14 +165,9 @@ def create_dir(entry, section, domain, output):
 def create_readable_dir(entry, section, domain, output):
     '''Create the a human-readable directory to link the entry to if needed'''
     if domain != 'viral':
-        full_output_dir = os.path.join(output, 'human_readable', section, domain,
-                                       get_genus_label(entry),
-                                       get_species_label(entry),
-                                       get_strain_label(entry))
+        pass
     else:
-        full_output_dir = os.path.join(output, 'human_readable', section, domain,
-                                       entry['organism_name'].replace(' ', '_'),
-                                       get_strain_label(entry, viral=True))
+        pass
 
     try:
         os.makedirs(full_output_dir)
