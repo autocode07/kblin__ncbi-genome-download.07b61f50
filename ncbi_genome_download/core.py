@@ -133,9 +133,9 @@ def download_entry(entry, section, domain, output, file_format, human_readable):
     parsed_checksums = parse_checksums(checksums)
 
     if file_format == 'all':
-        formats = FORMAT_NAME_MAP.keys()
-    else:
         formats = [file_format]
+    else:
+        formats = FORMAT_NAME_MAP.keys()
 
     download_jobs = []
     for fmt in formats:
