@@ -311,20 +311,30 @@ def get_strain_label(entry, viral=False):
     falls back to just returning the assembly accesion number.
     '''
     def get_strain(entry):
-        strain = entry['infraspecific_name']
-        if strain != '':
-            strain = strain.split('=')[-1]
-            return strain
-
-        strain = entry['isolate']
-        if strain != '':
-            return strain
-
-        if len(entry['organism_name'].split(' ')) > 2 and not viral:
-            strain = ' '.join(entry['organism_name'].split(' ')[2:])
-            return strain
-
-        return entry['assembly_accession']
+        """TODO: Implement this function"""
+        # First check 'infraspecific_name'
+        if 'infraspecific_name' in entry and entry['infraspecific_name']:
+            infraspecific = entry['infraspecific_name'].strip()
+            if infraspecific and infraspecific != 'na':
+                return infraspecific
+    
+        # Then check 'isolate'
+        if 'isolate' in entry and entry['isolate']:
+            isolate = entry['isolate'].strip()
+            if isolate and isolate != 'na':
+                return isolate
+    
+        # Try to get it from 'organism_name'
+        if 'organism_name' in entry and entry['organism_name']:
+            organism_parts = entry['organism_name'].split()
+            if len(organism_parts) > 2:
+                # Join everything after genus and species as potential strain
+                potential_strain = ' '.join(organism_parts[2:])
+                if potential_strain:
+                    return potential_strain
+    
+        # Fall back to assembly accession number
+        return entry.get('assembly_accession', 'unknown')
 
     def cleanup(strain):
         strain = strain.strip()
