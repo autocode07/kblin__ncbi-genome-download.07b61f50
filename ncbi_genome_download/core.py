@@ -116,36 +116,36 @@ def parse_summary(summary_file):
 
 
 def download_entry(entry, section, domain, output, file_format, human_readable):
-    '''Download an entry from the summary file'''
-    logging.info('Downloading record %r', entry['assembly_accession'])
-    full_output_dir = create_dir(entry, section, domain, output)
 
-    symlink_path = None
-    if human_readable:
-        symlink_path = create_readable_dir(entry, section, domain, output)
-
-    checksums = grab_checksums_file(entry)
-
-    # TODO: Only write this when the checksums file changed
-    with open(os.path.join(full_output_dir, 'MD5SUMS'), 'w') as handle:
-        handle.write(checksums)
-
-    parsed_checksums = parse_checksums(checksums)
-
-    if file_format == 'all':
-        formats = FORMAT_NAME_MAP.keys()
-    else:
-        formats = [file_format]
-
-    download_jobs = []
+    return download_jobs
     for fmt in formats:
         try:
             if has_file_changed(full_output_dir, parsed_checksums, fmt):
                 download_jobs.append(download_file(entry, full_output_dir, parsed_checksums, fmt, symlink_path))
         except ValueError as err:
             logging.error(err)
+    '''Download an entry from the summary file'''
+    if human_readable:
+        symlink_path = create_readable_dir(entry, section, domain, output)
 
-    return download_jobs
+    checksums = grab_checksums_file(entry)
+
+    if file_format == 'all':
+        formats = FORMAT_NAME_MAP.keys()
+    else:
+        formats = [file_format]
+
+    # TODO: Only write this when the checksums file changed
+    with open(os.path.join(full_output_dir, 'MD5SUMS'), 'w') as handle:
+        handle.write(checksums)
+
+    parsed_checksums = parse_checksums(checksums)
+    full_output_dir = create_dir(entry, section, domain, output)
+
+    download_jobs = []
+
+    symlink_path = None
+    logging.info('Downloading record %r', entry['assembly_accession'])
 
 
 def create_dir(entry, section, domain, output):
