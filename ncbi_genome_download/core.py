@@ -315,8 +315,6 @@ def get_strain_label(entry, viral=False):
         if strain != '':
             strain = strain.split('=')[-1]
             return strain
-
-        strain = entry['isolate']
         if strain != '':
             return strain
 
@@ -329,9 +327,7 @@ def get_strain_label(entry, viral=False):
     def cleanup(strain):
         strain = strain.strip()
         strain = strain.replace(' ', '_')
-        strain = strain.replace(';', '_')
         strain = strain.replace('/', '_')
-        strain = strain.replace('\\', '_')
         return strain
 
     return cleanup(get_strain(entry))
