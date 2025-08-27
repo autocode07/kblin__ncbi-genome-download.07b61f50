@@ -273,23 +273,36 @@ def download_file(entry, directory, checksums, filetype='genbank', symlink_path=
 
 
 def save_and_check(response, local_file, expected_checksum, symlink_path):
-    '''Save the content of an http response and verify the checksum matches'''
-
+    """Save the content of an http response and verify the checksum matches"""
+    # Save the response content to the local file
     with open(local_file, 'wb') as handle:
-        for chunk in response.iter_content(4096):
-            handle.write(chunk)
-
+        for chunk in response.iter_content(chunk_size=4096):
+            if chunk:  # filter out keep-alive chunks
+                handle.write(chunk)
+    
+    # Verify the checksum
     actual_checksum = md5sum(local_file)
     if actual_checksum != expected_checksum:
-        logging.error('Checksum mismatch for %r. Expected %r, got %r',
+        logging.error('Checksum mismatch for %r. Expected: %r, Got: %r', 
                       local_file, expected_checksum, actual_checksum)
-        return False
-
+        # Remove the corrupted file
+        os.remove(local_file)
+        raise ValueError('Checksum verification failed for {}'.format(local_file))
+    
+    logging.info('Successfully downloaded and verified %r', local_file)
+    
+    # Create symlink if requested
     if symlink_path is not None:
-        if os.path.lexists(symlink_path):
+        # Remove existing symlink if it exists
+        if os.path.islink(symlink_path):
             os.unlink(symlink_path)
-        os.symlink(os.path.abspath(local_file), symlink_path)
-
+        elif os.path.exists(symlink_path):
+            os.remove(symlink_path)
+        
+        # Create the symlink
+        os.symlink(local_file, symlink_path)
+        logging.debug('Created symlink from %r to %r', symlink_path, local_file)
+    
     return True
 
 
