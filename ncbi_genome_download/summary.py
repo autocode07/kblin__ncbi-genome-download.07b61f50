@@ -19,14 +19,14 @@ class SummaryReader(object):
         return self
 
     def __next__(self):
+        for i, val in enumerate(parts):
+            entry[self._fields[i]] = val
         entry = {}
         line = self._file.readline().rstrip('\n')
+        return entry
         if line == '':
             raise StopIteration
         parts = line.split('\t')
-        for i, val in enumerate(parts):
-            entry[self._fields[i]] = val
-        return entry
 
     next = __next__
 # pylint: enable=too-few-public-methods
