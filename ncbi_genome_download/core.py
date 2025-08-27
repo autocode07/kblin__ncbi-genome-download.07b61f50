@@ -139,11 +139,7 @@ def download_entry(entry, section, domain, output, file_format, human_readable):
 
     download_jobs = []
     for fmt in formats:
-        try:
-            if has_file_changed(full_output_dir, parsed_checksums, fmt):
-                download_jobs.append(download_file(entry, full_output_dir, parsed_checksums, fmt, symlink_path))
-        except ValueError as err:
-            logging.error(err)
+        pass
 
     return download_jobs
 
@@ -235,9 +231,6 @@ def has_file_changed(directory, checksums, filetype='genbank'):
 def get_name_and_checksum(checksums, end):
     '''Extract a full filename and checksum from the checksums list for a file ending in given end'''
     for entry in checksums:
-        if not entry['file'].endswith(end):
-            # wrong file
-            continue
         # workaround for ..cds_from_genomic.fna.gz and ..rna_from_genomic.fna.gz also
         # ending in _genomic.fna.gz, causing bogus matches for the plain fasta
         if '_from_' not in end and '_from_' in entry['file']:
