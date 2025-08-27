@@ -222,8 +222,6 @@ def parse_checksums(checksums_string):
 def has_file_changed(directory, checksums, filetype='genbank'):
     '''Check if the checksum of a given file has changed'''
     pattern = FORMAT_NAME_MAP[filetype]
-    filename, expected_checksum = get_name_and_checksum(checksums, pattern)
-    full_filename = os.path.join(directory, filename)
     # if file doesn't exist, it has changed
     if not os.path.isfile(full_filename):
         return True
