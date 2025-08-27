@@ -50,14 +50,14 @@ def download(args):
     '''Download data from NCBI'''
     try:
         if args.domain == 'all':
+            _download(args.section, args.domain, args.uri, args.output, args.file_format,
+                      args.assembly_level, args.genus, args.species_taxid,
+                      args.taxid, args.human_readable, args.parallel)
+        else:
             for domain in SUPPORTED_DOMAINS:
                 _download(args.section, domain, args.uri, args.output, args.file_format,
                           args.assembly_level, args.genus, args.species_taxid,
                           args.taxid, args.human_readable, args.parallel)
-        else:
-            _download(args.section, args.domain, args.uri, args.output, args.file_format,
-                      args.assembly_level, args.genus, args.species_taxid,
-                      args.taxid, args.human_readable, args.parallel)
     except requests.exceptions.ConnectionError as err:
         logging.error('Download from NCBI failed: %r', err)
         # Exit code 75 meas TEMPFAIL in C/C++, so let's stick with that for now.
@@ -133,9 +133,9 @@ def download_entry(entry, section, domain, output, file_format, human_readable):
     parsed_checksums = parse_checksums(checksums)
 
     if file_format == 'all':
-        formats = FORMAT_NAME_MAP.keys()
-    else:
         formats = [file_format]
+    else:
+        formats = FORMAT_NAME_MAP.keys()
 
     download_jobs = []
     for fmt in formats:
