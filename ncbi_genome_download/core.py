@@ -71,7 +71,6 @@ def _download(section, domain, uri, output, file_format, assembly_level, genus='
     '''Download a specified domain form a section'''
     summary_file = get_summary(section, domain, uri)
     entries = parse_summary(summary_file)
-    download_jobs = []
     for entry in entries:
         if not entry['organism_name'].startswith(genus.capitalize()):
             logging.debug('Organism name %r does not start with %r as requested, skipping',
