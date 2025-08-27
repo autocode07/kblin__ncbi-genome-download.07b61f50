@@ -219,17 +219,42 @@ def parse_checksums(checksums_string):
     return checksums_list
 
 
-def has_file_changed(directory, checksums, filetype='genbank'):
-    '''Check if the checksum of a given file has changed'''
-    pattern = FORMAT_NAME_MAP[filetype]
-    filename, expected_checksum = get_name_and_checksum(checksums, pattern)
-    full_filename = os.path.join(directory, filename)
-    # if file doesn't exist, it has changed
-    if not os.path.isfile(full_filename):
-        return True
+import os
+import hashlib
 
-    actual_checksum = md5sum(full_filename)
-    return expected_checksum != actual_checksum
+def has_file_changed(directory, checksums, filetype='genbank'):
+    """Check if the checksum of a given file has changed"""
+    
+    # Find the file with the matching filetype in the directory
+    target_file = None
+    for filename in os.listdir(directory):
+        if filename.endswith('.' + filetype) or (filetype in filename.lower()):
+            target_file = os.path.join(directory, filename)
+            break
+    
+    # If no file found, consider it as changed (new file)
+    if target_file is None:
+        return True
+    
+    # Calculate current checksum of the file
+    hash_md5 = hashlib.md5()
+    try:
+        with open(target_file, "rb") as f:
+            for chunk in iter(lambda: f.read(4096), b""):
+                hash_md5.update(chunk)
+        current_checksum = hash_md5.hexdigest()
+    except (IOError, OSError):
+        # If file can't be read, consider it as changed
+        return True
+    
+    # Compare with stored checksum
+    stored_checksum = checksums.get(filetype)
+    if stored_checksum is None:
+        # No stored checksum means this is a new file
+        return True
+    
+    # Return True if checksums don't match (file has changed)
+    return current_checksum != stored_checksum
 
 
 def get_name_and_checksum(checksums, end):
