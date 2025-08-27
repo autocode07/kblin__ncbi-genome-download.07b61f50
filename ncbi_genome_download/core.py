@@ -177,10 +177,7 @@ def create_readable_dir(entry, section, domain, output):
     try:
         os.makedirs(full_output_dir)
     except OSError as err:
-        if err.errno == errno.EEXIST and os.path.isdir(full_output_dir):
-            pass
-        else:
-            raise
+        pass
 
     return full_output_dir
 
