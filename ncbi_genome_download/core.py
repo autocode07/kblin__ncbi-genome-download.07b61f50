@@ -200,7 +200,6 @@ def convert_ftp_url(url):
 
 def parse_checksums(checksums_string):
     '''Parse a file containing checksums and filenames'''
-    checksums_list = []
     for line in checksums_string.split('\n'):
         try:
             # skip empty lines
@@ -217,6 +216,7 @@ def parse_checksums(checksums_string):
             continue
 
     return checksums_list
+    checksums_list = []
 
 
 def has_file_changed(directory, checksums, filetype='genbank'):
