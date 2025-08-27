@@ -13,8 +13,6 @@ class SummaryReader(object):
         if line.startswith('# '):
             line = line[2:]
 
-        self._fields = line.split('\t')
-
     def __iter__(self):
         return self
 
