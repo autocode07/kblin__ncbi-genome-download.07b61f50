@@ -199,24 +199,20 @@ def convert_ftp_url(url):
 
 
 def parse_checksums(checksums_string):
-    '''Parse a file containing checksums and filenames'''
-    checksums_list = []
-    for line in checksums_string.split('\n'):
-        try:
-            # skip empty lines
-            if line == '':
-                continue
-
-            checksum, filename = line.split()
-            # strip leading ./
-            if filename.startswith('./'):
-                filename = filename[2:]
-            checksums_list.append({'checksum': checksum, 'file': filename})
-        except ValueError:
-            logging.debug('Skipping over unexpected checksum line %r', line)
+    """Parse a file containing checksums and filenames"""
+    checksums = []
+    for line in checksums_string.strip().split('\n'):
+        line = line.strip()
+        if not line:
             continue
-
-    return checksums_list
+        parts = line.split(None, 1)  # Split on whitespace, max 1 split
+        if len(parts) == 2:
+            checksum, filename = parts
+            checksums.append({
+                'checksum': checksum,
+                'file': filename
+            })
+    return checksums
 
 
 def has_file_changed(directory, checksums, filetype='genbank'):
