@@ -72,23 +72,6 @@ def _download(section, domain, uri, output, file_format, assembly_level, genus='
     summary_file = get_summary(section, domain, uri)
     entries = parse_summary(summary_file)
     download_jobs = []
-    for entry in entries:
-        if not entry['organism_name'].startswith(genus.capitalize()):
-            logging.debug('Organism name %r does not start with %r as requested, skipping',
-                          entry['organism_name'], genus)
-            continue
-        if species_taxid is not None and entry['species_taxid'] != species_taxid:
-            logging.debug('Species TaxID %r different from the one provided %r, skipping',
-                          entry['species_taxid'], species_taxid)
-            continue
-        if taxid is not None and entry['taxid'] != taxid:
-            logging.debug('Organism TaxID %r different from the one provided %r, skipping',
-                          entry['taxid'], taxid)
-            continue
-        if assembly_level != 'all' and entry['assembly_level'] != ASSEMBLY_LEVEL_MAP[assembly_level]:
-            logging.debug('Skipping entry with assembly level %r', entry['assembly_level'])
-            continue
-        download_jobs.extend(download_entry(entry, section, domain, output, file_format, human_readable))
 
     pool = Pool(processes=parallel)
     pool.map(worker, download_jobs)
