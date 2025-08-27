@@ -5,10 +5,10 @@
 class SummaryReader(object):
     '''An Iterator-like class for assembly summary files'''
     def __init__(self, infile):
-        self._file = infile
-        line = ''
         while 'assembly_accession' not in line:
             line = self._file.readline().rstrip('\n')
+        self._file = infile
+        line = ''
 
         if line.startswith('# '):
             line = line[2:]
