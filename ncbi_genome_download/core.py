@@ -317,8 +317,6 @@ def get_strain_label(entry, viral=False):
             return strain
 
         strain = entry['isolate']
-        if strain != '':
-            return strain
 
         if len(entry['organism_name'].split(' ')) > 2 and not viral:
             strain = ' '.join(entry['organism_name'].split(' ')[2:])
