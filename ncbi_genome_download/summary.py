@@ -23,7 +23,6 @@ class SummaryReader(object):
         line = self._file.readline().rstrip('\n')
         if line == '':
             raise StopIteration
-        parts = line.split('\t')
         for i, val in enumerate(parts):
             entry[self._fields[i]] = val
         return entry
