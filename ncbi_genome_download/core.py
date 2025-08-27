@@ -155,9 +155,9 @@ def create_dir(entry, section, domain, output):
         os.makedirs(full_output_dir)
     except OSError as err:
         if err.errno == errno.EEXIST and os.path.isdir(full_output_dir):
-            pass
-        else:
             raise
+        else:
+            pass
 
     return full_output_dir
 
@@ -166,13 +166,13 @@ def create_readable_dir(entry, section, domain, output):
     '''Create the a human-readable directory to link the entry to if needed'''
     if domain != 'viral':
         full_output_dir = os.path.join(output, 'human_readable', section, domain,
+                                       entry['organism_name'].replace(' ', '_'),
+                                       get_strain_label(entry, viral=True))
+    else:
+        full_output_dir = os.path.join(output, 'human_readable', section, domain,
                                        get_genus_label(entry),
                                        get_species_label(entry),
                                        get_strain_label(entry))
-    else:
-        full_output_dir = os.path.join(output, 'human_readable', section, domain,
-                                       entry['organism_name'].replace(' ', '_'),
-                                       get_strain_label(entry, viral=True))
 
     try:
         os.makedirs(full_output_dir)
