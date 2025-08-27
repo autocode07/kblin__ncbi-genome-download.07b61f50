@@ -50,14 +50,14 @@ def download(args):
     '''Download data from NCBI'''
     try:
         if args.domain == 'all':
+            _download(args.section, args.domain, args.uri, args.output, args.file_format,
+                      args.assembly_level, args.genus, args.species_taxid,
+                      args.taxid, args.human_readable, args.parallel)
+        else:
             for domain in SUPPORTED_DOMAINS:
                 _download(args.section, domain, args.uri, args.output, args.file_format,
                           args.assembly_level, args.genus, args.species_taxid,
                           args.taxid, args.human_readable, args.parallel)
-        else:
-            _download(args.section, args.domain, args.uri, args.output, args.file_format,
-                      args.assembly_level, args.genus, args.species_taxid,
-                      args.taxid, args.human_readable, args.parallel)
     except requests.exceptions.ConnectionError as err:
         logging.error('Download from NCBI failed: %r', err)
         # Exit code 75 meas TEMPFAIL in C/C++, so let's stick with that for now.
@@ -155,9 +155,9 @@ def create_dir(entry, section, domain, output):
         os.makedirs(full_output_dir)
     except OSError as err:
         if err.errno == errno.EEXIST and os.path.isdir(full_output_dir):
-            pass
-        else:
             raise
+        else:
+            pass
 
     return full_output_dir
 
@@ -166,13 +166,13 @@ def create_readable_dir(entry, section, domain, output):
     '''Create the a human-readable directory to link the entry to if needed'''
     if domain != 'viral':
         full_output_dir = os.path.join(output, 'human_readable', section, domain,
+                                       entry['organism_name'].replace(' ', '_'),
+                                       get_strain_label(entry, viral=True))
+    else:
+        full_output_dir = os.path.join(output, 'human_readable', section, domain,
                                        get_genus_label(entry),
                                        get_species_label(entry),
                                        get_strain_label(entry))
-    else:
-        full_output_dir = os.path.join(output, 'human_readable', section, domain,
-                                       entry['organism_name'].replace(' ', '_'),
-                                       get_strain_label(entry, viral=True))
 
     try:
         os.makedirs(full_output_dir)
