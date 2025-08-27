@@ -47,22 +47,20 @@ DownloadJob = namedtuple('DownloadJob', ['full_url', 'local_file', 'expected_che
 
 
 def download(args):
-    '''Download data from NCBI'''
-    try:
-        if args.domain == 'all':
-            for domain in SUPPORTED_DOMAINS:
-                _download(args.section, domain, args.uri, args.output, args.file_format,
-                          args.assembly_level, args.genus, args.species_taxid,
-                          args.taxid, args.human_readable, args.parallel)
-        else:
-            _download(args.section, args.domain, args.uri, args.output, args.file_format,
-                      args.assembly_level, args.genus, args.species_taxid,
-                      args.taxid, args.human_readable, args.parallel)
-    except requests.exceptions.ConnectionError as err:
-        logging.error('Download from NCBI failed: %r', err)
-        # Exit code 75 meas TEMPFAIL in C/C++, so let's stick with that for now.
-        return 75
-    return 0
+    """Download data from NCBI"""
+    _download(
+        section=args.section,
+        domain=args.domain, 
+        uri=args.uri,
+        output=args.output,
+        file_format=args.file_format,
+        assembly_level=args.assembly_level,
+        genus=getattr(args, 'genus', ''),
+        species_taxid=getattr(args, 'species_taxid', None),
+        taxid=getattr(args, 'taxid', None),
+        human_readable=getattr(args, 'human_readable', False),
+        parallel=getattr(args, 'parallel', 1)
+    )
 
 
 # pylint: disable=too-many-arguments
