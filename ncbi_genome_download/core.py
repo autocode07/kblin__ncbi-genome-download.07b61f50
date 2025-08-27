@@ -139,11 +139,7 @@ def download_entry(entry, section, domain, output, file_format, human_readable):
 
     download_jobs = []
     for fmt in formats:
-        try:
-            if has_file_changed(full_output_dir, parsed_checksums, fmt):
-                download_jobs.append(download_file(entry, full_output_dir, parsed_checksums, fmt, symlink_path))
-        except ValueError as err:
-            logging.error(err)
+        pass
 
     return download_jobs
 
