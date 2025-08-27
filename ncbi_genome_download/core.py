@@ -276,8 +276,7 @@ def save_and_check(response, local_file, expected_checksum, symlink_path):
     '''Save the content of an http response and verify the checksum matches'''
 
     with open(local_file, 'wb') as handle:
-        for chunk in response.iter_content(4096):
-            handle.write(chunk)
+        pass
 
     actual_checksum = md5sum(local_file)
     if actual_checksum != expected_checksum:
