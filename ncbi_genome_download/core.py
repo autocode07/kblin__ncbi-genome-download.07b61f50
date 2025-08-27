@@ -304,34 +304,47 @@ def get_species_label(entry):
 
 
 def get_strain_label(entry, viral=False):
-    '''Try to extract a strain from an assemly summary entry
+    """Try to extract a strain from an assemly summary entry
 
     First this checks 'infraspecific_name', then 'isolate', then
     it tries to get it from 'organism_name'. If all fails, it
     falls back to just returning the assembly accesion number.
-    '''
-    def get_strain(entry):
-        strain = entry['infraspecific_name']
-        if strain != '':
-            strain = strain.split('=')[-1]
-            return strain
-
-        strain = entry['isolate']
-        if strain != '':
-            return strain
-
-        if len(entry['organism_name'].split(' ')) > 2 and not viral:
-            strain = ' '.join(entry['organism_name'].split(' ')[2:])
-            return strain
-
+    """
+    # Check infraspecific_name field first
+    if 'infraspecific_name' in entry and entry['infraspecific_name']:
+        strain = entry['infraspecific_name'].strip()
+        if strain and strain != 'na':
+            return strain.replace(' ', '_')
+    
+    # Check isolate field
+    if 'isolate' in entry and entry['isolate']:
+        isolate = entry['isolate'].strip()
+        if isolate and isolate != 'na':
+            return isolate.replace(' ', '_')
+    
+    # Try to extract strain from organism_name
+    if 'organism_name' in entry and entry['organism_name']:
+        organism_name = entry['organism_name']
+        
+        # Split organism name into parts
+        parts = organism_name.split()
+        
+        # For viral entries, the entire organism name might be the strain identifier
+        if viral and len(parts) > 0:
+            # Use the full organism name as strain for viral entries
+            return organism_name.replace(' ', '_')
+        
+        # For non-viral entries, look for strain indicators in organism name
+        # Common patterns: "strain XXX", "str. XXX", parts after the species name
+        if len(parts) > 2:
+            # Take everything after genus and species as potential strain info
+            strain_parts = parts[2:]
+            strain = ' '.join(strain_parts)
+            return strain.replace(' ', '_')
+    
+    # Fall back to assembly accession number
+    if 'assembly_accession' in entry and entry['assembly_accession']:
         return entry['assembly_accession']
-
-    def cleanup(strain):
-        strain = strain.strip()
-        strain = strain.replace(' ', '_')
-        strain = strain.replace(';', '_')
-        strain = strain.replace('/', '_')
-        strain = strain.replace('\\', '_')
-        return strain
-
-    return cleanup(get_strain(entry))
+    
+    # Ultimate fallback
+    return 'unknown_strain'
