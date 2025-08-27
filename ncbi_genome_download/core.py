@@ -269,6 +269,10 @@ def download_file(entry, directory, checksums, filetype='genbank', symlink_path=
     if symlink_path is not None:
         full_symlink = os.path.join(symlink_path, filename)
 
+    # Keep metadata around
+    mtable = metadata.get()
+    mtable.add(entry, local_file)
+
     return DownloadJob(full_url, local_file, expected_checksum, full_symlink)
 
 
