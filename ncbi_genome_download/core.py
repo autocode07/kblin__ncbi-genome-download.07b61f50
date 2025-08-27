@@ -208,9 +208,6 @@ def parse_checksums(checksums_string):
                 continue
 
             checksum, filename = line.split()
-            # strip leading ./
-            if filename.startswith('./'):
-                filename = filename[2:]
             checksums_list.append({'checksum': checksum, 'file': filename})
         except ValueError:
             logging.debug('Skipping over unexpected checksum line %r', line)
