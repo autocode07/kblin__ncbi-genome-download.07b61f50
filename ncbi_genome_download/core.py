@@ -327,11 +327,22 @@ def get_strain_label(entry, viral=False):
         return entry['assembly_accession']
 
     def cleanup(strain):
-        strain = strain.strip()
-        strain = strain.replace(' ', '_')
-        strain = strain.replace(';', '_')
-        strain = strain.replace('/', '_')
-        strain = strain.replace('\\', '_')
-        return strain
+        """Clean up strain names for use in file paths"""
+        if not strain:
+            return strain
+    
+        # Replace spaces with underscores
+        cleaned = strain.replace(' ', '_')
+    
+        # Remove or replace problematic characters for file paths
+        # Replace forward slashes, backslashes, colons, pipes, question marks, asterisks, quotes, angle brackets
+        problematic_chars = ['/', '\\', ':', '|', '?', '*', '"', "'", '<', '>']
+        for char in problematic_chars:
+            cleaned = cleaned.replace(char, '_')
+    
+        # Remove leading/trailing dots and spaces/underscores
+        cleaned = cleaned.strip('._')
+    
+        return cleaned
 
     return cleanup(get_strain(entry))
