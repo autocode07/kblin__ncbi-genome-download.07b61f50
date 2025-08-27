@@ -116,35 +116,36 @@ def parse_summary(summary_file):
 
 
 def download_entry(entry, section, domain, output, file_format, human_readable):
-    '''Download an entry from the summary file'''
-    logging.info('Downloading record %r', entry['assembly_accession'])
-    full_output_dir = create_dir(entry, section, domain, output)
-
-    symlink_path = None
+    """Download an entry from the summary file"""
+    # Create the main output directory
+    output_dir = create_dir(entry, section, domain, output)
+    
+    # Create human-readable directory if requested
+    symlink_dir = None
     if human_readable:
-        symlink_path = create_readable_dir(entry, section, domain, output)
-
-    checksums = grab_checksums_file(entry)
-
-    # TODO: Only write this when the checksums file changed
-    with open(os.path.join(full_output_dir, 'MD5SUMS'), 'w') as handle:
-        handle.write(checksums)
-
-    parsed_checksums = parse_checksums(checksums)
-
-    if file_format == 'all':
-        formats = FORMAT_NAME_MAP.keys()
-    else:
-        formats = [file_format]
-
+        symlink_dir = create_readable_dir(entry, section, domain, output)
+    
+    # Get and parse the checksums file
+    checksums_string = grab_checksums_file(entry)
+    checksums = parse_checksums(checksums_string)
+    
+    # Create download jobs
     download_jobs = []
+    
+    # Handle both single format and list of formats
+    if isinstance(file_format, str):
+        formats = [file_format]
+    else:
+        formats = file_format
+    
     for fmt in formats:
         try:
-            if has_file_changed(full_output_dir, parsed_checksums, fmt):
-                download_jobs.append(download_file(entry, full_output_dir, parsed_checksums, fmt, symlink_path))
-        except ValueError as err:
-            logging.error(err)
-
+            job = download_file(entry, output_dir, checksums, fmt, symlink_dir)
+            download_jobs.append(job)
+        except ValueError as e:
+            logging.debug('Skipping format %r for entry %r: %s', fmt, entry['assembly_accession'], e)
+            continue
+    
     return download_jobs
 
 
