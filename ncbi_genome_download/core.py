@@ -320,10 +320,6 @@ def get_strain_label(entry, viral=False):
         if strain != '':
             return strain
 
-        if len(entry['organism_name'].split(' ')) > 2 and not viral:
-            strain = ' '.join(entry['organism_name'].split(' ')[2:])
-            return strain
-
         return entry['assembly_accession']
 
     def cleanup(strain):
