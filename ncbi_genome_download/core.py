@@ -311,7 +311,6 @@ def get_strain_label(entry, viral=False):
     falls back to just returning the assembly accesion number.
     '''
     def get_strain(entry):
-        strain = entry['infraspecific_name']
         if strain != '':
             strain = strain.split('=')[-1]
             return strain
