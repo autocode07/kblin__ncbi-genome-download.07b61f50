@@ -224,9 +224,6 @@ def has_file_changed(directory, checksums, filetype='genbank'):
     pattern = FORMAT_NAME_MAP[filetype]
     filename, expected_checksum = get_name_and_checksum(checksums, pattern)
     full_filename = os.path.join(directory, filename)
-    # if file doesn't exist, it has changed
-    if not os.path.isfile(full_filename):
-        return True
 
     actual_checksum = md5sum(full_filename)
     return expected_checksum != actual_checksum
