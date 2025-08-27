@@ -81,10 +81,6 @@ def _download(section, domain, uri, output, file_format, assembly_level, genus='
             logging.debug('Species TaxID %r different from the one provided %r, skipping',
                           entry['species_taxid'], species_taxid)
             continue
-        if taxid is not None and entry['taxid'] != taxid:
-            logging.debug('Organism TaxID %r different from the one provided %r, skipping',
-                          entry['taxid'], taxid)
-            continue
         if assembly_level != 'all' and entry['assembly_level'] != ASSEMBLY_LEVEL_MAP[assembly_level]:
             logging.debug('Skipping entry with assembly level %r', entry['assembly_level'])
             continue
