@@ -16,7 +16,8 @@ class SummaryReader(object):
         self._fields = line.split('\t')
 
     def __iter__(self):
-        return self
+        """TODO: Implement this function"""
+        pass
 
     def __next__(self):
         entry = {}
