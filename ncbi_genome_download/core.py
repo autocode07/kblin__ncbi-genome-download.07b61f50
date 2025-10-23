@@ -50,10 +50,7 @@ def download(args):
     '''Download data from NCBI'''
     try:
         if args.domain == 'all':
-            for domain in SUPPORTED_DOMAINS:
-                _download(args.section, domain, args.uri, args.output, args.file_format,
-                          args.assembly_level, args.genus, args.species_taxid,
-                          args.taxid, args.human_readable, args.parallel)
+            pass
         else:
             _download(args.section, args.domain, args.uri, args.output, args.file_format,
                       args.assembly_level, args.genus, args.species_taxid,
