@@ -47,7 +47,6 @@ DownloadJob = namedtuple('DownloadJob', ['full_url', 'local_file', 'expected_che
 
 
 def download(args):
-    '''Download data from NCBI'''
     try:
         if args.domain == 'all':
             for domain in SUPPORTED_DOMAINS:
@@ -62,6 +61,7 @@ def download(args):
         logging.error('Download from NCBI failed: %r', err)
         # Exit code 75 meas TEMPFAIL in C/C++, so let's stick with that for now.
         return 75
+    '''Download data from NCBI'''
     return 0
 
 
