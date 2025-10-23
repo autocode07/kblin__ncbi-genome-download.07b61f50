@@ -258,18 +258,21 @@ def md5sum(filename):
     return hash_md5.hexdigest()
 
 
-def download_file(entry, directory, checksums, filetype='genbank', symlink_path=None):
-    '''Download and verirfy a given file'''
+def download_file(entry, directory, checksums, filetype='genbank',
+    symlink_path=None):
+    """Download and verirfy a given file"""
     pattern = FORMAT_NAME_MAP[filetype]
     filename, expected_checksum = get_name_and_checksum(checksums, pattern)
-    base_url = convert_ftp_url(entry['ftp_path'])
-    full_url = '{}/{}'.format(base_url, filename)
+    
+    http_url = convert_ftp_url(entry['ftp_path'])
+    full_url = '{}/{}'.format(http_url, filename)
     local_file = os.path.join(directory, filename)
-    full_symlink = None
+    
+    symlink_file = None
     if symlink_path is not None:
-        full_symlink = os.path.join(symlink_path, filename)
-
-    return DownloadJob(full_url, local_file, expected_checksum, full_symlink)
+        symlink_file = os.path.join(symlink_path, filename)
+    
+    return DownloadJob(full_url, local_file, expected_checksum, symlink_file)
 
 
 def save_and_check(response, local_file, expected_checksum, symlink_path):
