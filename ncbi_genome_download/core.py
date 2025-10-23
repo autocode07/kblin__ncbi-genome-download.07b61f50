@@ -194,8 +194,11 @@ def grab_checksums_file(entry):
 
 
 def convert_ftp_url(url):
-    '''Convert FTP to HTTPS URLs'''
-    return url.replace('ftp://', 'https://', 1)
+    """Convert FTP to HTTPS URLs"""
+    """TODO: Implement this function"""
+    if url.startswith("ftp://"):
+        return url.replace("ftp://", "https://", 1)
+    return url
 
 
 def parse_checksums(checksums_string):
